@@ -1,4 +1,6 @@
-# Store 2 | Warehouse V2.2 — Vercel
-Upload `index.html`, `vercel.json`, and the `api` folder at repository root. Framework: Other. No build command or output override. Deploy on Vercel (not GitHub Pages). The server-side gateway forwards only to the configured Apps Script URL. Keep Code.gs unchanged; replace WebApi.gs with the separate file, run createInitialAdmin to authorize MailApp and create admin if absent, then update the existing deployment to a new version (Execute as Me, Anyone). Never upload Apps Script code to the public repository. Test `/api/warehouse` on Vercel: expected version 2.2.0. First-time login: request a six-digit email code, then set password. The private Apps Script file defines the primary email. Existing activated accounts continue with their passwords. Receiving, issuing, approval, printing and supplier modules are not part of this release.
-
-Apps Script deployment name: Store 2. The gateway is configured with the new deployment URL.
+# Warehouse Store 2 V2.4
+Upload these files to the root of the existing GitHub repository, keeping api/warehouse.mjs in api/.
+Update WebApi.gs in Apps Script separately. Do not change Code.gs.
+Run setupGatewayKey in Apps Script, copy the generated value privately to Vercel > Settings > Environment Variables > WAREHOUSE_API_KEY (Production and Preview if used).
+Deploy a new Apps Script version of Store 2; execute as Me, access Anyone. Redeploy the latest Git commit in Vercel after adding the environment variable. Test /api/warehouse on the Production domain.
+Never commit the key or put it in index.html. No credentials are included in this archive.
