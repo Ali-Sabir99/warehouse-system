@@ -1,20 +1,4 @@
-# نظام إدارة المستودعات — V2.1
-مركز النحلة والنحال للطب البديل
+# Store 2 | Warehouse V2.2 — Vercel
+Upload `index.html`, `vercel.json`, and the `api` folder at repository root. Framework: Other. No build command or output override. Deploy on Vercel (not GitHub Pages). The server-side gateway forwards only to the configured Apps Script URL. Keep Code.gs unchanged; replace WebApi.gs with the separate file, run createInitialAdmin to authorize MailApp and create admin if absent, then update the existing deployment to a new version (Execute as Me, Anyone). Never upload Apps Script code to the public repository. Test `/api/warehouse` on Vercel: expected version 2.2.0. First-time login: request a six-digit email code, then set password. The private Apps Script file defines the primary email. Existing activated accounts continue with their passwords. Receiving, issuing, approval, printing and supplier modules are not part of this release.
 
-## رفع الموقع
-1. فك ضغط الملف وارفع الملفات الموجودة داخله مباشرة إلى جذر مشروع GitHub `warehouse-system`، واستبدل index.html السابق إن وجد.
-2. اضغط Commit changes.
-3. افتح Settings → Pages واختر Deploy from a branch ثم main و / (root)، واضغط Save.
-4. افتح رابط GitHub Pages عبر HTTPS.
-
-## متطلبات الخادم
-- احتفظ بملفي Code.gs وWebApi.gs داخل Google Apps Script فقط. لا ترفعهما إلى GitHub.
-- يجب نشر WebApi.gs V2.1 كرابط Web app مع Execute as: Me وWho has access: Anyone، مع الاحتفاظ بالشيت خاصاً.
-- إذا لم يُنشأ الأدمن، شغّل createInitialAdmin من محرر Apps Script، ثم استخدم اسم admin ورمز التفعيل من Execution log في خيار الدخول لأول مرة. لا تشارك رمز التفعيل.
-- رابط Apps Script الجديد مدمج في index.html بالفعل.
-
-## الوظائف الحالية
-تسجيل الدخول وتفعيل الحساب وإنشاء كلمة المرور، وإدارة المستخدمين وصلاحياتهم، وإضافة المستودعات، وعرض المخزون ومؤشراته، وسجل الأنشطة للأدمن وأمين المستودع.
-
-## حدود الإصدار
-الاستقبال والصرف والاعتماد عبر QR والموردون وطباعة الباركود والتحويلات ليست مفعلة في هذا الإصدار. لم يُختبر اتصال الموقع بالشيت الفعلي. اختبر تسجيل الدخول وإضافة مستودع تجريبي والصلاحيات قبل الاعتماد التشغيلي. لا توجد كلمات مرور أو رموز تفعيل داخل ملفات GitHub.
+Apps Script deployment name: Store 2. The gateway is configured with the new deployment URL.
